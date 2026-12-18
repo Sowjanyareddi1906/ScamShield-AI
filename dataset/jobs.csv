@@ -1,0 +1,20 @@
+
+job_title,company,description,salary,experience,job_type,work_mode,website,contact_email,requires_payment,urgent_hiring,guaranteed_job,label
+Python Developer,TechNova Solutions,Looking for Python developer with programming and database knowledge,45000,0-2 years,Full Time,Remote,technova.example,hr@technova.example,0,0,0,0
+Cybersecurity Intern,Secure Systems,Internship in network security and vulnerability assessment,15000,0-1 years,Internship,Hybrid,securesystems.example,careers@securesystems.example,0,0,0,0
+Data Analyst,DataWorks,Analyze business data using Python SQL and visualization,50000,1-3 years,Full Time,Onsite,dataworks.example,jobs@dataworks.example,0,0,0,0
+Software Engineer,CloudSoft,Develop applications and maintain software systems,60000,2-4 years,Full Time,Remote,cloudsoft.example,careers@cloudsoft.example,0,0,0,0
+Web Developer,Digital Solutions,Frontend backend development and web application maintenance,40000,0-2 years,Full Time,Hybrid,digitalsolutions.example,hr@digitalsolutions.example,0,0,0,0
+AI Intern,FutureAI,Machine learning internship requiring Python and data analysis,12000,0-1 years,Internship,Remote,futureai.example,internships@futureai.example,0,0,0,0
+Security Analyst,SafeNet,Monitor security alerts and investigate suspicious activity,55000,1-3 years,Full Time,Onsite,safenet.example,careers@safenet.example,0,0,0,0
+Java Developer,CodeCraft,Java development SQL database and software testing,45000,0-2 years,Full Time,Hybrid,codecraft.example,jobs@codecraft.example,0,0,0,0
+Cloud Intern,CloudPath,Learn cloud infrastructure deployment and monitoring,10000,0-1 years,Internship,Remote,cloudpath.example,intern@cloudpath.example,0,0,0,0
+QA Tester,QualityTech,Perform software testing and report defects,35000,0-2 years,Full Time,Onsite,qualitytech.example,hr@qualitytech.example,0,0,0,0
+Urgent Job,Unknown Recruiter,Pay registration fee immediately to confirm your job,90000,0 years,Full Time,Remote,,personalmail@example.com,1,1,1,1
+Work From Home Job,QuickMoney,Pay training fee and earn huge income from home,80000,0 years,Part Time,Remote,,quickmoney@example.com,1,1,1,1
+Data Entry Job,Fast Hiring,Guaranteed job without interview pay security deposit,70000,0 years,Part Time,Remote,,fastjob@example.com,1,1,1,1
+Software Internship,Easy Career,Pay onboarding charges to get internship certificate,50000,0 years,Internship,Remote,,easycareer@example.com,1,0,1,1
+Cybersecurity Job,Recruitment Agency,Send bank details and identity documents before verification,85000,0 years,Full Time,Remote,,recruiter@example.com,0,1,1,1
+Online Typing Job,Home Income,Pay refundable registration amount for guaranteed placement,60000,0 years,Part Time,Remote,,homeincome@example.com,1,1,0,1
+IT Internship,Quick Placement,No skills required guaranteed placement pay processing fee,40000,0 years,Internship,Remote,,placement@example.com,1,1,1,1
+Remote Developer,Online Recruiter,Pay security deposit before receiving offer letter,100000,0 years,Full Time,Remote,,onlinehr@example.com,1,1,1,1

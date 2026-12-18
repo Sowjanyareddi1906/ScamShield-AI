@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamShield AI | Job Scam Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🛡</div>
+            <div>
+                <h2>ScamShield <span>AI</span></h2>
+                <small>JOB SECURITY SYSTEM</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#analyzer" class="nav-link">⌕ Job Analyzer</a>
+            <a href="#demos" class="nav-link">⚡ Live Demo</a>
+            <a href="#history" class="nav-link">◷ Scan History</a>
+            <a href="#algorithm" class="nav-link">⌘ Algorithm</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span> Offline System Active
+            <p>Local job offer screening</p>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Security Dashboard</h1>
+                <p>Job & Internship Scam Screening System</p>
+            </div>
+            <div class="system-badge">● SYSTEM ONLINE</div>
+        </header>
+
+        <section id="dashboard">
+            <div class="welcome">
+                <div>
+                    <h2>Welcome to ScamShield AI</h2>
+                    <p>Analyze job offers and identify suspicious recruitment indicators.</p>
+                </div>
+                <div class="shield-large">🛡️</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Scans</span>
+                    <h2 id="totalScans">0</h2>
+                    <small>All analyzed offers</small>
+                </div>
+                <div class="stat-card safe-card">
+                    <span>Lower Risk</span>
+                    <h2 id="safeScans">0</h2>
+                    <small>Fewer warning indicators</small>
+                </div>
+                <div class="stat-card warning-card">
+                    <span>Suspicious</span>
+                    <h2 id="warningScans">0</h2>
+                    <small>Needs verification</small>
+                </div>
+                <div class="stat-card danger-card">
+                    <span>High Risk</span>
+                    <h2 id="dangerScans">0</h2>
+                    <small>Multiple warning indicators</small>
+                </div>
+            </div>
+        </section>
+
+        <section id="demos" class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Live Demonstration</h2>
+                    <p>Test the system using sample recruitment offers.</p>
+                </div>
+            </div>
+
+            <div class="demo-grid">
+                <div class="demo-card demo-safe">
+                    <div class="demo-symbol">✓</div>
+                    <h3>Legitimate Example</h3>
+                    <p>Structured offer details and no application fee.</p>
+                    <button onclick="runDemo('legitimate')">Analyze Example →</button>
+                </div>
+
+                <div class="demo-card demo-warning">
+                    <div class="demo-symbol">⚠</div>
+                    <h3>Suspicious Example</h3>
+                    <p>Personal email, missing website and fee request.</p>
+                    <button onclick="runDemo('suspicious')">Analyze Example →</button>
+                </div>
+
+                <div class="demo-card demo-danger">
+                    <div class="demo-symbol">✕</div>
+                    <h3>Scam Example</h3>
+                    <p>Guaranteed job claims and payment pressure.</p>
+                    <button onclick="runDemo('scam')">Analyze Example →</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="analyzer" class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Job Offer Analyzer</h2>
+                    <p>Enter offer details to screen for suspicious indicators.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <form id="analyzeForm">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Job Title *</label>
+                            <input name="job_title" placeholder="e.g. Python Developer Intern">
+                        </div>
+
+                        <div class="field">
+                            <label>Company Name</label>
+                            <input name="company" placeholder="Company or recruiter name">
+                        </div>
+
+                        <div class="field">
+                            <label>Job Type</label>
+                            <select name="job_type">
+                                <option value="">Select job type</option>
+                                <option>Full Time</option>
+                                <option>Part Time</option>
+                                <option>Internship</option>
+                                <option>Remote</option>
+                                <option>Freelance</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Salary / Payment Amount</label>
+                            <input name="salary" placeholder="e.g. ₹15000 per month">
+                        </div>
+
+                        <div class="field">
+                            <label>Experience Required</label>
+                            <input name="experience" placeholder="e.g. Fresher / 0-1 years">
+                        </div>
+
+                        <div class="field">
+                            <label>Job Location</label>
+                            <input name="location" placeholder="e.g. Hyderabad / Remote">
+                        </div>
+
+                        <div class="field">
+                            <label>Internship / Job Duration</label>
+                            <input name="duration" placeholder="e.g. 3 months">
+                        </div>
+
+                        <div class="field">
+                            <label>Application / Registration Fee</label>
+                            <input name="registration_fee" placeholder="e.g. 0 or ₹999">
+                        </div>
+
+                        <div class="field">
+                            <label>Contact Email</label>
+                            <input name="contact_email" type="email" placeholder="Recruiter email">
+                        </div>
+
+                        <div class="field">
+                            <label>Company Website</label>
+                            <input name="company_website" placeholder="https://company.com">
+                        </div>
+
+                        <div class="field full">
+                            <label>Job / Internship Description *</label>
+                            <textarea name="description" rows="6" placeholder="Paste the full job offer, requirements, payment terms and recruitment details..." required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="secondary-btn">Reset Form</button>
+                        <button type="submit" class="primary-btn" id="analyzeBtn">⚡ Analyze Offer</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="resultSection" class="section hidden">
+            <div class="section-heading">
+                <div>
+                    <h2>Analysis Result</h2>
+                    <p>Screening outcome and detected indicators.</p>
+                </div>
+            </div>
+
+            <div id="dangerBanner" class="danger-banner hidden">
+                <span class="blink-symbol">⚠</span>
+                <div>
+                    <h2>⚠ DANGER — HIGH RISK INDICATORS</h2>
+                    <p>Verify this offer independently. Do not pay or share sensitive information without verification.</p>
+                </div>
+            </div>
+
+            <div class="result-panel">
+                <div class="result-top">
+                    <div>
+                        <p class="muted">SCREENING VERDICT</p>
+                        <h2 id="resultVerdict">—</h2>
+                        <p id="resultMessage"></p>
+                    </div>
+                    <div class="score-circle" id="scoreCircle">
+                        <span id="resultScore">0</span>
+                        <small>/100</small>
+                    </div>
+                </div>
+
+                <div class="progress-track">
+                    <div id="scoreBar"></div>
+                </div>
+
+                <p id="resultLevel" class="result-level"></p>
+
+                <h3>Detected Indicators</h3>
+                <ul id="reasonsList"></ul>
+                <p class="disclaimer">
+                    This score is a heuristic screening result, not proof that an offer is fraudulent or legitimate.
+                </p>
+            </div>
+        </section>
+
+        <section id="history" class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Analysis</h2>
+                    <p>Scan history stored locally in your browser.</p>
+                </div>
+                <button class="secondary-btn" onclick="clearHistory()">Clear History</button>
+            </div>
+
+            <div class="panel table-panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Company / Job</th>
+                            <th>Score</th>
+                            <th>Verdict</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTable">
+                        <tr><td colspan="5" class="empty-row">No scans yet. Analyze an offer to begin.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="algorithm" class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Detection Algorithm</h2>
+                    <p>Transparent weighted-indicator screening logic.</p>
+                </div>
+            </div>
+
+            <div class="panel algorithm-panel">
+                <h3>Weighted Risk Score</h3>
+                <div class="equation">
+                    Risk Score = min(100, max(0, Σ Indicator Weights − Positive Evidence))
+                </div>
+
+                <h3>Classification Thresholds</h3>
+                <div class="threshold-grid">
+                    <div class="threshold safe">
+                        <b>0 – 39</b>
+                        <span>LOWER RISK</span>
+                    </div>
+                    <div class="threshold warning">
+                        <b>40 – 69</b>
+                        <span>SUSPICIOUS</span>
+                    </div>
+                    <div class="threshold danger">
+                        <b>70 – 100</b>
+                        <span>HIGH RISK</span>
+                    </div>
+                </div>
+
+                <h3>Detection Indicators</h3>
+                <ul>
+                    <li>Recruitment fee and advance payment requests</li>
+                    <li>Guaranteed placement and instant selection claims</li>
+                    <li>Urgent hiring and suspicious recruitment wording</li>
+                    <li>Personal email provider and missing website</li>
+                    <li>Missing job, company and internship information</li>
+                    <li>Positive offer details may reduce the score slightly</li>
+                </ul>
+
+                <h3>System Workflow</h3>
+                <div class="workflow">
+                    <span>Input Offer</span> → <span>Text Screening</span> →
+                    <span>Indicator Weights</span> → <span>Risk Score</span> →
+                    <span>Verdict & Alert</span>
+                </div>
+
+                <p class="disclaimer">
+                    ScamShield AI currently uses a locally executed rule-based heuristic prototype.
+                    It does not claim trained machine-learning accuracy. Missing details and warning
+                    phrases are indicators only; legitimate offers can also trigger warnings.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            ScamShield AI · Offline Job & Internship Scam Screening System
+        </footer>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
